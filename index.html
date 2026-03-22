@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi hermano y su esposa</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Fondo púrpura vibrante como te gusta */
+            background-color: #e000ff;
+            /* Usamos una fuente serif para copiar el estilo de la imagen 1 */
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Lluvia de pétalos amarillos de fondo */
+        .petalo {
+            position: absolute;
+            background-color: #f1c40f;
+            border-radius: 50% 0% 50% 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: caer linear infinite;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* EL CONTENEDOR PRINCIPAL (ESTILO IMAGEN 1) */
+        /* Eliminamos el recuadro curvo flotante y lo hacemos un panel completo */
+        .carta-contenedor {
+            background-color: #fff0eb; /* Color crema suave idéntico */
+            padding: 50px;
+            /* Bordes menos curvos, más como un panel limpio de la imagen 1 */
+            border-radius: 10px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: left; /* Todo alineado a la izquierda */
+            width: 80%;
+            max-width: 800px; /* Panel más ancho como en la imagen 1 */
+            z-index: 10;
+            animation: fadeIn 1.5s ease-out; /* Animación de entrada de la carta */
+        }
+
+        /* TEXTOS CON APARICIÓN PROGRESIVA */
+        .reveal-text {
+            opacity: 0;
+            animation: textReveal 1s ease-out forwards;
+            line-height: 1.8; /* Más espaciado entre líneas como en la imagen 1 */
+            color: #444; /* Color de texto suave idéntico */
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .texto-principal { color: #d4af37; font-size: 1.8rem; font-weight: bold; animation-delay: 1s; margin-bottom: 15px; }
+        .texto-1 { animation-delay: 3s; margin-bottom: 25px; }
+        .texto-2 { font-style: italic; animation-delay: 5s; margin-bottom: 25px; }
+        .dedicatoria { text-align: right; animation-delay: 6s; margin-top: 20px; font-weight: bold; color: #d4af37; }
+
+        @keyframes textReveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* EL ÁRBOL BROTANDO (Sube desde abajo) */
+        .area-arbol {
+            margin: 30px 0;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            align-self: flex-start; /* Se alinea a la izquierda */
+        }
+
+        .arbol-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            bottom: -100%; /* Empieza invisible abajo */
+            animation: subiendo 5s ease-out forwards;
+            animation-delay: 8s; /* Sale después de que se lee el texto */
+        }
+
+        @keyframes subiendo {
+            to { bottom: 0; }
+        }
+
+        /* EL CONTADOR AL FINAL */
+        .timer {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #fdf2f2;
+            border-radius: 5px; /* Bordes más rectos como en la imagen 1 */
+            border: 1px solid #ffccd5;
+            align-self: flex-start;
+            opacity: 0;
+            animation: fadeIn 2s ease-in forwards;
+            animation-delay: 13s; /* Lo último en salir */
+        }
+
+        #clock {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #c0392b; /* Rojo oscuro para el reloj */
+            display: block;
+            margin-top: 5px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="carta-contenedor">
+        <h1 class="reveal-text texto-principal">Flores Amarillas para Ustedes</h1>
+        
+        <p class="reveal-text texto-1">
+            Que este amor siga creciendo cada día, tan fuerte y brillante como estas flores.
+        </p>
+        
+        <p class="reveal-text texto-2">
+            "Cuanto más tiempo estoy contigo más te amo"
+        </p>
+
+        <p class="reveal-text dedicatoria">— I Love You! —</p>
+        
+        <div class="area-arbol">
+            <img src="arbol.png" alt="Árbol de flores" class="arbol-img">
+        </div>
+
+        <div class="timer">
+            Han compartido su vida durante:
+            <span id="clock">Calculando...</span>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN DE LA FECHA (Año, Mes-1, Día)
+        const weddingDate = new Date(2016, 2, 22).getTime(); 
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = now - weddingDate;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("clock").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+        }
+
+        // Lógica de los pétalos
+        function crearPetalo() {
+            const petalo = document.createElement('div');
+            petalo.classList.add('petalo');
+            petalo.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 10 + 5 + 'px';
+            petalo.style.width = size; petalo.style.height = size;
+            petalo.style.animationDuration = Math.random() * 5 + 3 + 's';
+            document.body.appendChild(petalo);
+            setTimeout(() => { petalo.remove(); }, 8000);
+        }
+
+        setInterval(crearPetalo, 200);
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
